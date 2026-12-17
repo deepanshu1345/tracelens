@@ -1,0 +1,18 @@
+# Fallback chain per requested model: try each provider in order.
+# A provider entry maps the OpenAI-shaped model name to that provider's own
+# model id, since the fallback target isn't always the same model name.
+gpt-4o:
+  - provider: openai
+    model: gpt-4o
+  - provider: anthropic
+    model: claude-sonnet-4
+gpt-4o-mini:
+  - provider: openai
+    model: gpt-4o-mini
+  - provider: gemini
+    model: gemini-1.5-flash
+claude-sonnet-4:
+  - provider: anthropic
+    model: claude-sonnet-4
+  - provider: openai
+    model: gpt-4o

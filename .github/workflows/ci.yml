@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_USER: tracelens
+          POSTGRES_PASSWORD: tracelens
+          POSTGRES_DB: tracelens
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U tracelens"
+          --health-interval 2s
+          --health-timeout 2s
+          --health-retries 20
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 2s
+          --health-timeout 2s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql+asyncpg://tracelens:tracelens@localhost:5432/tracelens
+      SYNC_DATABASE_URL: postgresql://tracelens:tracelens@localhost:5432/tracelens
+      REDIS_URL: redis://localhost:6379/0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - run: uv sync --all-extras
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run alembic upgrade head
+        if: hashFiles('alembic.ini') != ''
+      - run: uv run pytest -q

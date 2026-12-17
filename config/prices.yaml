@@ -1,0 +1,21 @@
+# USD per 1,000,000 tokens. Source: each provider's public pricing page.
+# Editable without a code change -- costing/ raises KeyError for a model
+# not listed here rather than silently costing it at $0.
+gpt-4o:
+  input_per_million: 2.50
+  output_per_million: 10.00
+gpt-4o-mini:
+  input_per_million: 0.15
+  output_per_million: 0.60
+claude-opus-4:
+  input_per_million: 15.00
+  output_per_million: 75.00
+claude-sonnet-4:
+  input_per_million: 3.00
+  output_per_million: 15.00
+gemini-1.5-pro:
+  input_per_million: 1.25
+  output_per_million: 5.00
+gemini-1.5-flash:
+  input_per_million: 0.075
+  output_per_million: 0.30
