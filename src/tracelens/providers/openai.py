@@ -13,14 +13,14 @@ DEFAULT_TIMEOUT = httpx.Timeout(60.0, connect=5.0)
 
 
 class OpenAIProvider:
-    name = "openai"
-
     def __init__(
         self,
         api_key: str,
         base_url: str = DEFAULT_BASE_URL,
         timeout: httpx.Timeout | float = DEFAULT_TIMEOUT,
+        name: str = "openai",
     ):
+        self.name = name
         self._url = f"{base_url.rstrip('/')}/chat/completions"
         self._client = httpx.AsyncClient(
             headers={"Authorization": f"Bearer {api_key}"}, timeout=timeout

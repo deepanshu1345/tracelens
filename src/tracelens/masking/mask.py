@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 
 from tracelens.masking.detectors import find_pii_spans
@@ -25,10 +26,11 @@ class MaskResult:
     counts: dict[str, int] = field(default_factory=dict)
 
 
-def mask(text: str) -> MaskResult:
+def mask(text: str, start: Mapping[str, int] | None = None) -> MaskResult:
     """Replace every detected PII span with a `<TYPE_N>` placeholder.
 
-    N starts at 1 per type per call, in the order spans appear left to
+    N starts at 1 per type (or after `start[type]`, so several texts masked for
+    one request never share a placeholder), in the order spans appear left to
     right -- so masking is deterministic and the same input always produces
     the same placeholder for the same value's position, which matters for
     tests and for a human skimming a masked log line.
@@ -37,6 +39,7 @@ def mask(text: str) -> MaskResult:
     if not spans:
         return MaskResult(masked=text, mapping={}, counts={})
 
+    start = start or {}
     mapping: dict[str, str] = {}
     counts: Counter[str] = Counter()
     pieces: list[str] = []
@@ -44,7 +47,7 @@ def mask(text: str) -> MaskResult:
     for span in spans:
         pieces.append(text[cursor : span.start])
         counts[span.type_name] += 1
-        placeholder = f"<{span.type_name}_{counts[span.type_name]}>"
+        placeholder = f"<{span.type_name}_{start.get(span.type_name, 0) + counts[span.type_name]}>"
         mapping[placeholder] = text[span.start : span.end]
         pieces.append(placeholder)
         cursor = span.end
