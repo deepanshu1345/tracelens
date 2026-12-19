@@ -10,8 +10,14 @@ import yaml
 
 from tracelens.api.main import create_app
 from tracelens.api.store import CallStore
-from tracelens.providers.fake import FakeProvider
-from tracelens.providers.openai import DEFAULT_BASE_URL, OpenAIProvider
+from tracelens.providers import (
+    FakeProvider,
+    FallbackProvider,
+    MaskingProvider,
+    OpenAIProvider,
+    Route,
+)
+from tracelens.providers.openai import DEFAULT_BASE_URL
 
 
 def _load_prices(path: str | None) -> dict[str, dict[str, float]]:
@@ -47,9 +53,17 @@ def build_app():
         provider = OpenAIProvider(key, base_url=os.environ.get("OPENAI_BASE_URL", DEFAULT_BASE_URL))
     else:
         raise ValueError("TRACELENS_PROVIDER must be fake or openai")
+    routes = [Route(provider)]
+    if fallback_url := os.environ.get("TRACELENS_FALLBACK_BASE_URL"):
+        backup = OpenAIProvider(
+            os.environ.get("TRACELENS_FALLBACK_API_KEY", ""),
+            base_url=fallback_url,
+            name="fallback",
+        )
+        routes.append(Route(backup, model=os.environ.get("TRACELENS_FALLBACK_MODEL")))
     database = Path(os.environ.get("TRACELENS_DB_PATH", "tracelens.sqlite3"))
     return create_app(
-        provider=provider,
+        provider=MaskingProvider(FallbackProvider(routes)),
         store=CallStore(database),
         prices=_load_prices(os.environ.get("TRACELENS_PRICES_FILE")),
     )

@@ -22,9 +22,8 @@ class OpenAIProvider:
     ):
         self.name = name
         self._url = f"{base_url.rstrip('/')}/chat/completions"
-        self._client = httpx.AsyncClient(
-            headers={"Authorization": f"Bearer {api_key}"}, timeout=timeout
-        )
+        headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
+        self._client = httpx.AsyncClient(headers=headers, timeout=timeout)
 
     async def complete(self, payload: dict[str, Any]) -> dict[str, Any]:
         try:

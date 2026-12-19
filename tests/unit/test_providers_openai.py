@@ -98,3 +98,15 @@ async def test_network_failures_have_no_status(provider, failure, reason):
 
     assert caught.value.reason == reason
     assert caught.value.status_code is None
+
+
+@respx.mock
+async def test_without_a_key_no_authorization_header_is_sent():
+    """An empty bearer token is an illegal header, so the request would never leave."""
+    route = respx.post(URL).respond(200, json=COMPLETION)
+    provider = OpenAIProvider("", base_url="https://upstream.test/v1")
+
+    await provider.complete(PAYLOAD)
+    await provider.aclose()
+
+    assert "authorization" not in route.calls.last.request.headers

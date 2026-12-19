@@ -76,7 +76,8 @@ def create_app(
 
     @app.get("/usage")
     async def usage() -> dict:
-        return {"models": app.state.store.usage()}
+        store = app.state.store
+        return {"models": store.usage(), "pii_masked": store.pii_masked()}
 
     @app.get("/")
     async def dashboard() -> FileResponse:
@@ -92,6 +93,7 @@ def create_app(
         started = time.perf_counter()
         prompt_tokens = completion_tokens = None
         cost = None
+        meta: dict = {}
         status = "error"
         try:
             response = await provider.complete(request.model_dump(exclude_none=True))
@@ -102,7 +104,8 @@ def create_app(
                 raise ValueError("Provider returned invalid usage")
             prompt_tokens = _tokens(usage.get("prompt_tokens"))
             completion_tokens = _tokens(usage.get("completion_tokens"))
-            rates = app.state.prices.get(request.model)
+            meta = response.get("tracelens") or {}
+            rates = app.state.prices.get(meta.get("model", request.model))
             if rates and prompt_tokens is not None and completion_tokens is not None:
                 amount = (
                     prompt_tokens * rates["input_per_million"]
@@ -116,13 +119,15 @@ def create_app(
             raise HTTPException(status_code=502, detail="Upstream provider failed") from exc
         finally:
             app.state.store.record(
-                model=request.model,
-                provider=provider.name,
+                model=meta.get("model", request.model),
+                provider=meta.get("provider", provider.name),
                 prompt_tokens=prompt_tokens,
                 completion_tokens=completion_tokens,
                 cost_usd=cost,
                 latency_ms=(time.perf_counter() - started) * 1000,
                 status=status,
+                fallback_count=meta.get("fallback_count", 0),
+                pii_masked=meta.get("pii_masked", {}),
             )
 
     return app

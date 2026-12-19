@@ -1,7 +1,7 @@
 [project]
 name = "tracelens"
 version = "0.1.0"
-description = "A local non-streaming chat gateway with usage and cost estimates."
+description = "A local OpenAI-compatible chat gateway with PII masking, provider fallback and cost tracking."
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115",

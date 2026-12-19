@@ -1,1 +1,61 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TraceLens usage</title><style>body{font:16px system-ui;max-width:900px;margin:2rem auto;padding:0 1rem;color:#17243a;background:#f5f7fb}section{background:white;padding:1rem;border-radius:.6rem}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.6rem;border-bottom:1px solid #dce3ee}p{line-height:1.5}</style></head><body><h1>TraceLens</h1><p>Local gateway usage. Prompts and responses are not stored in the usage log.</p><section><h2>Usage by model</h2><p id="status">Loading…</p><table id="table" hidden><thead><tr><th>Model</th><th>Provider</th><th>Calls</th><th>Errors</th><th>Tokens in / out</th><th>Estimated cost (USD)</th></tr></thead><tbody></tbody></table></section><script>async function load(){try{const response=await fetch('/usage');if(!response.ok)throw Error('Unable to load usage');const data=await response.json(),body=document.querySelector('tbody');body.replaceChildren();for(const row of data.models){const tr=document.createElement('tr');for(const value of [row.model,row.provider,row.calls,row.errors,`${row.prompt_tokens??'—'} / ${row.completion_tokens??'—'}`,row.cost_usd==null?'Not priced':`${row.cost_usd.toFixed(6)} (${row.priced_calls}/${row.calls} calls priced)`]){const td=document.createElement('td');td.textContent=value;tr.append(td)}body.append(tr)}document.getElementById('status').textContent=data.models.length?'':'No calls yet.';document.getElementById('table').hidden=!data.models.length}catch(e){document.getElementById('status').textContent=e.message}}load();</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraceLens usage</title>
+<style>
+body{font:16px/1.5 system-ui;max-width:1000px;margin:2rem auto;padding:0 1rem;color:#17243a;background:#f5f7fb}
+section{background:white;padding:1rem;border-radius:.6rem;margin-bottom:1rem;overflow-x:auto}
+h2{margin-top:0;font-size:1.2rem}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:.6rem;border-bottom:1px solid #dce3ee;white-space:nowrap}
+</style>
+</head>
+<body>
+<h1>TraceLens</h1>
+<p>Local gateway usage. Prompts and responses are not stored in the usage log.</p>
+<section>
+<h2>Usage by model</h2>
+<p id="status">Loading…</p>
+<table id="table" hidden>
+<thead><tr><th>Model</th><th>Provider</th><th>Calls</th><th>Errors</th><th>Via fallback</th><th>Tokens in / out</th><th>Estimated cost (USD)</th></tr></thead>
+<tbody></tbody>
+</table>
+</section>
+<section>
+<h2>Personal data masked</h2>
+<p id="masked">None yet.</p>
+</section>
+<script>
+async function load() {
+  const status = document.getElementById('status');
+  try {
+    const response = await fetch('/usage');
+    if (!response.ok) throw Error('Unable to load usage');
+    const data = await response.json();
+    document.querySelector('tbody').replaceChildren(...data.models.map(row => {
+      const tr = document.createElement('tr');
+      const cost = row.cost_usd == null ? 'Not priced'
+        : `${row.cost_usd.toFixed(6)} (${row.priced_calls}/${row.calls} calls priced)`;
+      for (const value of [row.model, row.provider, row.calls, row.errors, row.fallbacks,
+        `${row.prompt_tokens ?? '—'} / ${row.completion_tokens ?? '—'}`, cost]) {
+        const td = document.createElement('td');
+        td.textContent = value;
+        tr.append(td);
+      }
+      return tr;
+    }));
+    document.getElementById('table').hidden = !data.models.length;
+    status.textContent = data.models.length ? '' : 'No calls yet.';
+    document.getElementById('masked').textContent =
+      Object.entries(data.pii_masked).map(([type, count]) => `${type}: ${count}`).join(', ') || 'None yet.';
+  } catch (error) {
+    status.textContent = error.message;
+  }
+}
+load();
+setInterval(load, 3000);
+</script>
+</body>
+</html>

@@ -7,6 +7,7 @@ import pytest
 
 from tracelens.api.main import create_app
 from tracelens.api.store import CallStore
+from tracelens.providers import FallbackProvider, MaskingProvider, Route, UpstreamError
 
 
 class FakeProvider:
@@ -97,4 +98,42 @@ async def test_streaming_is_explicitly_rejected(tmp_path):
             },
         )
         assert response.status_code == 400
-        assert (await client.get("/usage")).json() == {"models": []}
+        assert (await client.get("/usage")).json() == {"models": [], "pii_masked": {}}
+
+
+@pytest.mark.asyncio
+async def test_a_fallback_is_logged_and_priced_as_the_model_that_answered(tmp_path):
+    class DownProvider:
+        name = "primary"
+
+        async def complete(self, payload):
+            raise UpstreamError(self.name, "failed", 503)
+
+    path = tmp_path / "calls.sqlite3"
+    app = create_app(
+        provider=MaskingProvider(
+            FallbackProvider([Route(DownProvider()), Route(FakeProvider(), model="backup-model")])
+        ),
+        store=CallStore(path),
+        prices={
+            "big-model": {"input_per_million": 1000.0, "output_per_million": 1000.0},
+            "backup-model": {"input_per_million": 2.0, "output_per_million": 4.0},
+        },
+    )
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=app), base_url="http://test"
+    ) as client:
+        for content in ("I am bob@example.com", "bob@example.com or 9876543210"):
+            response = await client.post(
+                "/v1/chat/completions",
+                json={"model": "big-model", "messages": [{"role": "user", "content": content}]},
+            )
+            assert response.status_code == 200
+        usage = (await client.get("/usage")).json()
+
+    (row,) = usage["models"]
+    assert (row["model"], row["provider"]) == ("backup-model", "fake")
+    assert (row["calls"], row["errors"], row["fallbacks"]) == (2, 0, 2)
+    assert row["cost_usd"] == pytest.approx(0.0008)
+    assert usage["pii_masked"] == {"EMAIL": 2, "MOBILE": 1}
+    assert b"bob@example.com" not in path.read_bytes()
