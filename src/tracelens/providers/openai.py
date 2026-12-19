@@ -1,0 +1,59 @@
+"""Non-streaming client for any OpenAI-compatible chat-completions endpoint."""
+
+from __future__ import annotations
+
+from typing import Any
+
+import httpx
+
+from tracelens.providers.errors import UpstreamError
+
+DEFAULT_BASE_URL = "https://api.openai.com/v1"
+DEFAULT_TIMEOUT = httpx.Timeout(60.0, connect=5.0)
+
+
+class OpenAIProvider:
+    name = "openai"
+
+    def __init__(
+        self,
+        api_key: str,
+        base_url: str = DEFAULT_BASE_URL,
+        timeout: httpx.Timeout | float = DEFAULT_TIMEOUT,
+    ):
+        self._url = f"{base_url.rstrip('/')}/chat/completions"
+        self._client = httpx.AsyncClient(
+            headers={"Authorization": f"Bearer {api_key}"}, timeout=timeout
+        )
+
+    async def complete(self, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            response = await self._client.post(self._url, json=payload)
+        except httpx.TimeoutException as exc:
+            raise UpstreamError(self.name, "timed out") from exc
+        except httpx.RequestError as exc:
+            raise UpstreamError(self.name, "could not be reached") from exc
+
+        if not response.is_success:
+            raise UpstreamError(self.name, _error_code(response), response.status_code)
+
+        try:
+            body = response.json()
+        except ValueError as exc:
+            raise UpstreamError(
+                self.name, "returned a body that is not JSON", response.status_code
+            ) from exc
+        if not isinstance(body, dict) or not isinstance(body.get("choices"), list):
+            raise UpstreamError(self.name, "returned no choices", response.status_code)
+        return body
+
+    async def aclose(self) -> None:
+        await self._client.aclose()
+
+
+def _error_code(response: httpx.Response) -> str:
+    try:
+        error = response.json()["error"]
+        return str(error.get("code") or error.get("type") or "request failed")
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return "request failed"

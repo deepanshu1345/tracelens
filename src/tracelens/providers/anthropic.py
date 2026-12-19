@@ -19,6 +19,7 @@ _STOP_REASON_TO_FINISH_REASON = {
     "end_turn": "stop",
     "stop_sequence": "stop",
     "max_tokens": "length",
+    "refusal": "content_filter",
 }
 
 
@@ -28,6 +29,8 @@ def to_anthropic(openai_request: dict[str, Any]) -> dict[str, Any]:
     Anthropic has no `system` role inside `messages`; every system message
     is pulled out and joined (in order) into the top-level `system` string.
     Anthropic also requires `max_tokens`, which OpenAI callers may omit.
+    `temperature` is dropped: current Claude models reject non-default values
+    with a 400.
     """
     system_parts = []
     messages = []
@@ -44,8 +47,6 @@ def to_anthropic(openai_request: dict[str, Any]) -> dict[str, Any]:
     }
     if system_parts:
         result["system"] = "\n\n".join(system_parts)
-    if "temperature" in openai_request:
-        result["temperature"] = openai_request["temperature"]
     if "stop" in openai_request and openai_request["stop"] is not None:
         stop = openai_request["stop"]
         result["stop_sequences"] = stop if isinstance(stop, list) else [stop]

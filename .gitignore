@@ -7,3 +7,5 @@ __pycache__/
 dist/
 *.egg-info/
 collab/
+CLAUDE.md
+AGENTS.md
