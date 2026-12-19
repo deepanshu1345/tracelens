@@ -1,7 +1,7 @@
 [project]
 name = "tracelens"
 version = "0.1.0"
-description = "An OpenAI-compatible LLM gateway: routing, fallback, PII masking, budgets, cost and latency logging."
+description = "A local non-streaming chat gateway with usage and cost estimates."
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115",

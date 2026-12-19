@@ -9,3 +9,6 @@ dist/
 collab/
 CLAUDE.md
 AGENTS.md
+
+*.sqlite3
+*.sqlite3-*
