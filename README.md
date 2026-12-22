@@ -31,7 +31,41 @@ It starts the gateway and two local stand-in providers, sends four requests over
 
 Then open http://127.0.0.1:8000 for the usage page. The stand-ins only echo their input; they are not models.
 
+## How it works
+
+```mermaid
+flowchart LR
+    Client --> Gateway[FastAPI gateway]
+    Gateway --> Mask[Mask messages]
+    Mask --> Fallback[Retry and fallback]
+    Fallback --> Primary[Primary provider]
+    Fallback -.-> Backup[Fallback provider]
+    Gateway --> SQLite[(SQLite usage log)]
+    Dashboard --> Gateway
+```
+
+Masking and fallback wrap the provider behind the same interface, so the API does not know they are there. More in [docs/architecture.md](docs/architecture.md).
+
+## Results
+
+Measured locally against stand-in providers. The method, full tables and commands are in [docs/results.md](docs/results.md).
+
+- **PII detection** on 200 labelled synthetic messages: 0.92 precision and 0.97 recall overall. The first run found two detector bugs; it scored 0.70 and 0.81 before they were fixed.
+- **Added latency** with a mock upstream that answers in 200 ms: about 1 ms at the median with 50 users. One process tops out near 190 requests a second; four processes served 665 a second to 200 users.
+- **Fallback** with every upstream failing 30% of calls: 91.6% of requests succeeded with one provider and 99.5% with a backup.
+
 ## Run locally
+
+### With Docker
+
+```sh
+cp .env.example .env   # optional; the fake provider needs no settings
+docker compose up --build
+```
+
+The gateway listens on http://127.0.0.1:8000 and keeps its log in a Docker volume. Set `TRACELENS_WORKERS` in `.env` for more worker processes.
+
+### Without Docker
 
 Python 3.12 or newer is required.
 
@@ -92,9 +126,16 @@ Use the name of the model that answers as the key and maintain the rates yoursel
 ## Boundaries
 
 - Masking covers message text only. Other request fields are forwarded unchanged.
-- Detection uses patterns plus checksums for card and Aadhaar numbers. Names, addresses and other formats are not detected, and precision and recall have not been measured.
+- Detection uses patterns plus checksums for card and Aadhaar numbers. Names, addresses and other formats are not detected, and some look-alikes, such as invoice numbers shaped like phone numbers, are masked by mistake. See the PII section of [docs/results.md](docs/results.md).
 - There is no authentication, so bind the gateway to localhost.
 - Streaming, per-team keys, budgets and rate limits are not included.
 - `providers/anthropic.py` translates request and response formats but is not connected to the gateway.
+
+## What I would do next
+
+- Use the words around a number, so an invoice number is not masked as a phone number.
+- Connect the Anthropic translator, so the fallback can be a different provider's API.
+- Stream replies. Unmasking across chunks is written and tested (`masking/stream.py`) but not wired in.
+- Per-team keys and budgets, which need state shared between workers, such as Redis.
 
 Run the tests with `pytest -q` and lint with `ruff check .`.
