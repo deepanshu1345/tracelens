@@ -15,14 +15,18 @@ from dataclasses import dataclass
 from tracelens.masking.checksums import is_valid_luhn, is_valid_verhoeff
 
 _EMAIL = re.compile(r"[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}")
-_INDIAN_MOBILE = re.compile(r"(?:\+91[\-\s]?)?[6-9]\d{9}\b")
+# Not preceded or followed by another digit, so the tail of a longer number
+# (a 12-digit ticket id) is not read as a phone. Accepts +91 or a leading 0,
+# and the common 5+5 grouping ("98765 43210").
+_INDIAN_MOBILE = re.compile(r"(?<![\d+])(?:\+91[\-\s]?|0)?[6-9]\d{4}[\-\s]?\d{5}(?!\d)")
 _PAN = re.compile(r"\b[A-Z]{5}[0-9]{4}[A-Z]\b")
 _IPV4 = re.compile(r"\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b")
 # Aadhaar and card numbers may be written with spaces or dashes grouping the
 # digits; the raw-digit span under those separators is what the checksum
 # actually validates.
 _AADHAAR_CANDIDATE = re.compile(r"\b\d{4}[\-\s]?\d{4}[\-\s]?\d{4}\b")
-_CARD_CANDIDATE = re.compile(r"\b(?:\d[\-\s]?){13,19}\b")
+# Starts and ends on a digit, so a trailing space is never part of the span.
+_CARD_CANDIDATE = re.compile(r"\b\d(?:[\-\s]?\d){12,18}\b")
 
 
 @dataclass(frozen=True, slots=True)

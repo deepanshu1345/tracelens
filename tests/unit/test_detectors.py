@@ -69,3 +69,26 @@ def test_spans_are_returned_left_to_right():
     spans = find_pii_spans(text)
     assert [s.type_name for s in spans] == ["CARD", "EMAIL"]
     assert spans[0].start < spans[1].start
+
+
+def test_mobile_is_not_read_from_the_tail_of_a_longer_number():
+    assert find_pii_spans("Ticket 139334037525 was reopened") == []
+
+
+def test_mobile_in_five_plus_five_grouping_is_found():
+    text = "call 98765 43210 or +91 98765 43210 or 09876543210"
+    found = [text[s.start : s.end] for s in find_pii_spans(text)]
+    assert found == ["98765 43210", "+91 98765 43210", "09876543210"]
+
+
+def test_card_span_does_not_include_the_following_space():
+    text = f"card {VALID_CARD} was charged"
+    (span,) = find_pii_spans(text)
+    assert text[span.start : span.end] == VALID_CARD
+
+
+def test_grouped_card_is_found_whole():
+    grouped = " ".join(VALID_CARD[i : i + 4] for i in range(0, 16, 4))
+    text = f"card {grouped} was charged"
+    (span,) = find_pii_spans(text)
+    assert (span.type_name, text[span.start : span.end]) == ("CARD", grouped)

@@ -66,3 +66,8 @@ def test_unmask_only_replaces_placeholders_actually_in_the_mapping():
 
 def test_text_that_merely_looks_like_a_placeholder_but_isnt_in_the_mapping_is_untouched():
     assert unmask("rate is <RATE_1> today", {}) == "rate is <RATE_1> today"
+
+
+def test_masking_a_card_keeps_the_space_after_it():
+    masked = mask("card 4111111111111111 was charged")
+    assert masked.masked == "card <CARD_1> was charged"

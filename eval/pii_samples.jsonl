@@ -1,0 +1,200 @@
+{"text": "Card 4486493913583441 was charged twice", "pii": [{"type": "CARD", "value": "4486493913583441"}]}
+{"text": "Please reply to Dev_Ops33@corp.example.co.in.", "pii": [{"type": "EMAIL", "value": "Dev_Ops33@corp.example.co.in"}]}
+{"text": "KYC failed for aadhaar no. 2361 5451 9193", "pii": [{"type": "AADHAAR", "value": "2361 5451 9193"}]}
+{"text": "update pan to daqhh3611i please Contact support at the help page, ticket #9730. cc: asha40@EXAMPLE.ORG Registered mobile: 9227385357", "pii": [{"type": "PAN", "value": "daqhh3611i"}, {"type": "EMAIL", "value": "asha40@EXAMPLE.ORG"}, {"type": "MOBILE", "value": "9227385357"}]}
+{"text": "Ticket 139334037525 was reopened", "pii": []}
+{"text": "OTP did not reach 94156 51440.", "pii": [{"type": "MOBILE", "value": "94156 51440"}]}
+{"text": "Whitelist 144.207.15.190 for us", "pii": [{"type": "IPV4", "value": "144.207.15.190"}]}
+{"text": "Paid Rs 1,157 on 2026-08-07", "pii": []}
+{"text": "Please reply to p.singh58@example.com. Call me on +919312624142 after 6pm", "pii": [{"type": "EMAIL", "value": "p.singh58@example.com"}, {"type": "MOBILE", "value": "+919312624142"}]}
+{"text": "KYC failed for aadhaar no. 3082 1499 3396", "pii": [{"type": "AADHAAR", "value": "3082 1499 3396"}]}
+{"text": "Paid Rs 4,623 on 2024-10-10. OTP did not reach 8352348097.", "pii": [{"type": "MOBILE", "value": "8352348097"}]}
+{"text": "Card 4615 1600 8593 8117 was charged twice Registered mobile: 7859626427 Order 8998706286672330 is delayed.", "pii": [{"type": "CARD", "value": "4615 1600 8593 8117"}, {"type": "MOBILE", "value": "7859626427"}]}
+{"text": "Order ref 1211750388285497-429 and SKU 65642931. Please reply to Dev_Ops92@mail.example.in. Call me on +918909140377 after 6pm", "pii": [{"type": "EMAIL", "value": "Dev_Ops92@mail.example.in"}, {"type": "MOBILE", "value": "+918909140377"}]}
+{"text": "Contact support at the help page, ticket #40315. My login email is asha89@mail.example.in and I am locked out", "pii": [{"type": "EMAIL", "value": "asha89@mail.example.in"}]}
+{"text": "Call me on +91 7550588724 after 6pm", "pii": [{"type": "MOBILE", "value": "+91 7550588724"}]}
+{"text": "KYC failed for aadhaar no. 7641 6509 3977", "pii": [{"type": "AADHAAR", "value": "7641 6509 3977"}]}
+{"text": "Server 158.166.161.137 returned 502 update pan to KGIHO7997R please Refund to the card ending in my number 349618199370106 The PDF says SECTION 80C applies; reference CLAUSE12A..", "pii": [{"type": "IPV4", "value": "158.166.161.137"}, {"type": "PAN", "value": "KGIHO7997R"}, {"type": "CARD", "value": "349618199370106"}]}
+{"text": "Ticket 733958946773 was reopened", "pii": []}
+{"text": "Tax ID IGWPW8395C was rejected", "pii": [{"type": "PAN", "value": "IGWPW8395C"}]}
+{"text": "OTP did not reach 6547816535.", "pii": [{"type": "MOBILE", "value": "6547816535"}]}
+{"text": "Contact support at the help page, ticket #51054", "pii": []}
+{"text": "My login email is asha79@corp.example.co.in and I am locked out", "pii": [{"type": "EMAIL", "value": "asha79@corp.example.co.in"}]}
+{"text": "Order number 4607435191081200 shows the wrong address", "pii": []}
+{"text": "Tax ID IZSPV5586J was rejected cc: neha+billing83@EXAMPLE.ORG", "pii": [{"type": "PAN", "value": "IZSPV5586J"}, {"type": "EMAIL", "value": "neha+billing83@EXAMPLE.ORG"}]}
+{"text": "update pan to LJXFX8089I please", "pii": [{"type": "PAN", "value": "LJXFX8089I"}]}
+{"text": "Refund to the card ending in my number 4924-1525-1909-6204 KYC failed for aadhaar no. 6134-3595-4472 PAN for the invoice is HYWHT1374R", "pii": [{"type": "CARD", "value": "4924-1525-1909-6204"}, {"type": "AADHAAR", "value": "6134-3595-4472"}, {"type": "PAN", "value": "HYWHT1374R"}]}
+{"text": "The PDF says SECTION 80C applies; reference CLAUSE12A.", "pii": []}
+{"text": "PAN for the invoice is AFAHZ5721C", "pii": [{"type": "PAN", "value": "AFAHZ5721C"}]}
+{"text": "update pan to UJCHW4495A please", "pii": [{"type": "PAN", "value": "UJCHW4495A"}]}
+{"text": "The PDF says SECTION 80C applies; reference CLAUSE12A.", "pii": []}
+{"text": "Order number 8617613113967078 shows the wrong address", "pii": []}
+{"text": "Contact support at the help page, ticket #60778", "pii": []}
+{"text": "Order ref 1155925929739165-686 and SKU 48363825", "pii": []}
+{"text": "update pan to MAPCY4018L please Paid Rs 10,902 on 2026-09-18.", "pii": [{"type": "PAN", "value": "MAPCY4018L"}]}
+{"text": "Aadhaar 8345 3119 6396 is linked to the account Refund to the card ending in my number 5422 4909 6055 0350", "pii": [{"type": "AADHAAR", "value": "8345 3119 6396"}, {"type": "CARD", "value": "5422 4909 6055 0350"}]}
+{"text": "Aadhaar 230450017931 is linked to the account update pan to NOACA2609L please Please reply to p.singh13@EXAMPLE.ORG.", "pii": [{"type": "AADHAAR", "value": "230450017931"}, {"type": "PAN", "value": "NOACA2609L"}, {"type": "EMAIL", "value": "p.singh13@EXAMPLE.ORG"}]}
+{"text": "Aadhaar 5352 3427 6934 is linked to the account Order 6500024177924360 is delayed.", "pii": [{"type": "AADHAAR", "value": "5352 3427 6934"}]}
+{"text": "KYC failed for aadhaar no. 7358-7260-0513 Installed version 7.20.6.708.", "pii": [{"type": "AADHAAR", "value": "7358-7260-0513"}]}
+{"text": "update pan to WABTC6014C please Call me on 7286716172 after 6pm Invoice 8025475140 is unpaid.", "pii": [{"type": "PAN", "value": "WABTC6014C"}, {"type": "MOBILE", "value": "7286716172"}]}
+{"text": "Contact support at the help page, ticket #32915", "pii": []}
+{"text": "OTP did not reach +916997724798.", "pii": [{"type": "MOBILE", "value": "+916997724798"}]}
+{"text": "Tax ID fwacx7890d was rejected Registered mobile: 7254121786", "pii": [{"type": "PAN", "value": "fwacx7890d"}, {"type": "MOBILE", "value": "7254121786"}]}
+{"text": "Server 164.84.31.9 returned 502 Tax ID KAHFU8766F was rejected", "pii": [{"type": "IPV4", "value": "164.84.31.9"}, {"type": "PAN", "value": "KAHFU8766F"}]}
+{"text": "Paid Rs 13,566 on 2023-08-06", "pii": []}
+{"text": "Order 5232479670385890 is delayed", "pii": []}
+{"text": "Tracking number 648328088710", "pii": []}
+{"text": "update pan to eurpy4296g please", "pii": [{"type": "PAN", "value": "eurpy4296g"}]}
+{"text": "Card 4407940867407296 was charged twice Registered mobile: 06918702942 Tax ID CBGHJ2103D was rejected", "pii": [{"type": "CARD", "value": "4407940867407296"}, {"type": "MOBILE", "value": "06918702942"}, {"type": "PAN", "value": "CBGHJ2103D"}]}
+{"text": "Invoice 9439204389 is unpaid", "pii": []}
+{"text": "update pan to CATFG1342A please", "pii": [{"type": "PAN", "value": "CATFG1342A"}]}
+{"text": "OTP did not reach 06823362822. PAN for the invoice is AZACA8268W KYC failed for aadhaar no. 4992-2471-0398", "pii": [{"type": "MOBILE", "value": "06823362822"}, {"type": "PAN", "value": "AZACA8268W"}, {"type": "AADHAAR", "value": "4992-2471-0398"}]}
+{"text": "Installed version 4.4.77.101. Registered mobile: 7733669652 Card 378122887111306 was charged twice cc: Dev_Ops63@mail.example.in", "pii": [{"type": "MOBILE", "value": "7733669652"}, {"type": "CARD", "value": "378122887111306"}, {"type": "EMAIL", "value": "Dev_Ops63@mail.example.in"}]}
+{"text": "Refund to the card ending in my number 4618822846901166", "pii": [{"type": "CARD", "value": "4618822846901166"}]}
+{"text": "The PDF says SECTION 80C applies; reference CLAUSE12A.", "pii": []}
+{"text": "The PDF says SECTION 80C applies; reference CLAUSE12A.", "pii": []}
+{"text": "Card 5164 7422 0595 4983 was charged twice Ticket 798323609315 was reopened.", "pii": [{"type": "CARD", "value": "5164 7422 0595 4983"}]}
+{"text": "Order 4815557704655411 is delayed", "pii": []}
+{"text": "Login attempts came from 52.11.55.147", "pii": [{"type": "IPV4", "value": "52.11.55.147"}]}
+{"text": "Please reply to Dev_Ops6@mail.example.in. KYC failed for aadhaar no. 2825-7353-0108", "pii": [{"type": "EMAIL", "value": "Dev_Ops6@mail.example.in"}, {"type": "AADHAAR", "value": "2825-7353-0108"}]}
+{"text": "Login attempts came from 228.62.201.115", "pii": [{"type": "IPV4", "value": "228.62.201.115"}]}
+{"text": "KYC failed for aadhaar no. 538399207729 OTP did not reach 9856021966. Refund to the card ending in my number 4882553728552715", "pii": [{"type": "AADHAAR", "value": "538399207729"}, {"type": "MOBILE", "value": "9856021966"}, {"type": "CARD", "value": "4882553728552715"}]}
+{"text": "Invoice 9159710931 is unpaid", "pii": []}
+{"text": "Order ref 8370408639159828-607 and SKU 94815864. Server 167.152.156.227 returned 502 Call me on 06342914185 after 6pm", "pii": [{"type": "IPV4", "value": "167.152.156.227"}, {"type": "MOBILE", "value": "06342914185"}]}
+{"text": "PAN for the invoice is ECPHI5846G", "pii": [{"type": "PAN", "value": "ECPHI5846G"}]}
+{"text": "Refund to the card ending in my number 5537059609000804", "pii": [{"type": "CARD", "value": "5537059609000804"}]}
+{"text": "Aadhaar 9332 8184 7246 is linked to the account", "pii": [{"type": "AADHAAR", "value": "9332 8184 7246"}]}
+{"text": "My login email is ravi.kumar15@example.com and I am locked out Tax ID BRCTO5743N was rejected Login attempts came from 163.183.94.35", "pii": [{"type": "EMAIL", "value": "ravi.kumar15@example.com"}, {"type": "PAN", "value": "BRCTO5743N"}, {"type": "IPV4", "value": "163.183.94.35"}]}
+{"text": "OTP did not reach +91-8335044131. KYC failed for aadhaar no. 3806 6165 8118", "pii": [{"type": "MOBILE", "value": "+91-8335044131"}, {"type": "AADHAAR", "value": "3806 6165 8118"}]}
+{"text": "Paid Rs 16,289 on 2024-11-23", "pii": []}
+{"text": "Order ref 4436389260863208-648 and SKU 65458828", "pii": []}
+{"text": "Card 345005307889678 was charged twice Aadhaar 671248224534 is linked to the account Tracking number 161985110720.", "pii": [{"type": "CARD", "value": "345005307889678"}, {"type": "AADHAAR", "value": "671248224534"}]}
+{"text": "Aadhaar 326000947526 is linked to the account Please reply to Dev_Ops19@mail.example.in. Whitelist 239.149.140.137 for us", "pii": [{"type": "AADHAAR", "value": "326000947526"}, {"type": "EMAIL", "value": "Dev_Ops19@mail.example.in"}, {"type": "IPV4", "value": "239.149.140.137"}]}
+{"text": "KYC failed for aadhaar no. 2001-1970-5818 Please reply to ravi.kumar19@example.com.", "pii": [{"type": "AADHAAR", "value": "2001-1970-5818"}, {"type": "EMAIL", "value": "ravi.kumar19@example.com"}]}
+{"text": "Paid Rs 41,387 on 2026-12-15", "pii": []}
+{"text": "Aadhaar 6712-8599-6741 is linked to the account", "pii": [{"type": "AADHAAR", "value": "6712-8599-6741"}]}
+{"text": "cc: Dev_Ops2@EXAMPLE.ORG", "pii": [{"type": "EMAIL", "value": "Dev_Ops2@EXAMPLE.ORG"}]}
+{"text": "Tax ID AREHF2496X was rejected Contact support at the help page, ticket #76887.", "pii": [{"type": "PAN", "value": "AREHF2496X"}]}
+{"text": "Paid Rs 55,404 on 2026-04-05", "pii": []}
+{"text": "update pan to KARTL1124F please Please reply to a.b.c30@EXAMPLE.ORG.", "pii": [{"type": "PAN", "value": "KARTL1124F"}, {"type": "EMAIL", "value": "a.b.c30@EXAMPLE.ORG"}]}
+{"text": "Aadhaar 3234 2517 7176 is linked to the account", "pii": [{"type": "AADHAAR", "value": "3234 2517 7176"}]}
+{"text": "Tracking number 571179855580. update pan to DLCPP5148R please", "pii": [{"type": "PAN", "value": "DLCPP5148R"}]}
+{"text": "KYC failed for aadhaar no. 9959 1381 2437 Ticket 249003748799 was reopened. Refund to the card ending in my number 379824528499425", "pii": [{"type": "AADHAAR", "value": "9959 1381 2437"}, {"type": "CARD", "value": "379824528499425"}]}
+{"text": "Ticket 355709611559 was reopened", "pii": []}
+{"text": "Please reply to p.singh28@example.com.", "pii": [{"type": "EMAIL", "value": "p.singh28@example.com"}]}
+{"text": "Order number 3865461223239675 shows the wrong address", "pii": []}
+{"text": "Tracking number 603495290921", "pii": []}
+{"text": "Refund to the card ending in my number 4906 1673 5671 6872 OTP did not reach +91 9282340613.", "pii": [{"type": "CARD", "value": "4906 1673 5671 6872"}, {"type": "MOBILE", "value": "+91 9282340613"}]}
+{"text": "Registered mobile: 7550482419", "pii": [{"type": "MOBILE", "value": "7550482419"}]}
+{"text": "Invoice 8627416474 is unpaid", "pii": []}
+{"text": "Card 4578 6152 3699 1146 was charged twice", "pii": [{"type": "CARD", "value": "4578 6152 3699 1146"}]}
+{"text": "Order 9209521670627550 is delayed", "pii": []}
+{"text": "Login attempts came from 135.73.107.78 Refund to the card ending in my number 5121758303403121 PAN for the invoice is JQBFG6055G", "pii": [{"type": "IPV4", "value": "135.73.107.78"}, {"type": "CARD", "value": "5121758303403121"}, {"type": "PAN", "value": "JQBFG6055G"}]}
+{"text": "cc: ravi.kumar7@EXAMPLE.ORG", "pii": [{"type": "EMAIL", "value": "ravi.kumar7@EXAMPLE.ORG"}]}
+{"text": "Invoice 9610593382 is unpaid", "pii": []}
+{"text": "Ticket 597957527705 was reopened", "pii": []}
+{"text": "Order 2207373580401640 is delayed", "pii": []}
+{"text": "PAN for the invoice is AYIHM5458F", "pii": [{"type": "PAN", "value": "AYIHM5458F"}]}
+{"text": "Ticket 201397138551 was reopened", "pii": []}
+{"text": "Order number 1603709964552646 shows the wrong address", "pii": []}
+{"text": "Whitelist 130.129.208.232 for us", "pii": [{"type": "IPV4", "value": "130.129.208.232"}]}
+{"text": "Installed version 9.18.1.10", "pii": []}
+{"text": "Invoice 8126763818 is unpaid", "pii": []}
+{"text": "Whitelist 125.161.229.58 for us My login email is a.b.c21@example.com and I am locked out Aadhaar 625429043625 is linked to the account", "pii": [{"type": "IPV4", "value": "125.161.229.58"}, {"type": "EMAIL", "value": "a.b.c21@example.com"}, {"type": "AADHAAR", "value": "625429043625"}]}
+{"text": "Call me on 07600974599 after 6pm", "pii": [{"type": "MOBILE", "value": "07600974599"}]}
+{"text": "Tracking number 352517998180", "pii": []}
+{"text": "Contact support at the help page, ticket #24016", "pii": []}
+{"text": "KYC failed for aadhaar no. 3284 1557 8580", "pii": [{"type": "AADHAAR", "value": "3284 1557 8580"}]}
+{"text": "Whitelist 33.45.251.199 for us KYC failed for aadhaar no. 8012 6326 3934 Refund to the card ending in my number 5425 8682 3880 7776", "pii": [{"type": "IPV4", "value": "33.45.251.199"}, {"type": "AADHAAR", "value": "8012 6326 3934"}, {"type": "CARD", "value": "5425 8682 3880 7776"}]}
+{"text": "PAN for the invoice is KSAHR8760S", "pii": [{"type": "PAN", "value": "KSAHR8760S"}]}
+{"text": "Tracking number 512998630600. Refund to the card ending in my number 4820 7112 1260 9731", "pii": [{"type": "CARD", "value": "4820 7112 1260 9731"}]}
+{"text": "Registered mobile: 6672046332 Tracking number 607092922620. Server 90.44.182.83 returned 502", "pii": [{"type": "MOBILE", "value": "6672046332"}, {"type": "IPV4", "value": "90.44.182.83"}]}
+{"text": "My login email is ravi.kumar33@EXAMPLE.ORG and I am locked out", "pii": [{"type": "EMAIL", "value": "ravi.kumar33@EXAMPLE.ORG"}]}
+{"text": "My login email is Dev_Ops13@mail.example.in and I am locked out", "pii": [{"type": "EMAIL", "value": "Dev_Ops13@mail.example.in"}]}
+{"text": "OTP did not reach +91-8204969910.", "pii": [{"type": "MOBILE", "value": "+91-8204969910"}]}
+{"text": "Order number 3724306072873779 shows the wrong address", "pii": []}
+{"text": "Invoice 6608313037 is unpaid", "pii": []}
+{"text": "Order number 3593194478327742 shows the wrong address", "pii": []}
+{"text": "My login email is ravi.kumar9@example.com and I am locked out", "pii": [{"type": "EMAIL", "value": "ravi.kumar9@example.com"}]}
+{"text": "cc: Dev_Ops85@corp.example.co.in", "pii": [{"type": "EMAIL", "value": "Dev_Ops85@corp.example.co.in"}]}
+{"text": "Call me on 9964872513 after 6pm", "pii": [{"type": "MOBILE", "value": "9964872513"}]}
+{"text": "Paid Rs 92,691 on 2024-01-21. update pan to XCGPO8429O please", "pii": [{"type": "PAN", "value": "XCGPO8429O"}]}
+{"text": "Invoice 9905620773 is unpaid. Login attempts came from 97.93.26.58", "pii": [{"type": "IPV4", "value": "97.93.26.58"}]}
+{"text": "Tracking number 627357780580", "pii": []}
+{"text": "Order 6824333711125240 is delayed. Login attempts came from 21.51.230.106", "pii": [{"type": "IPV4", "value": "21.51.230.106"}]}
+{"text": "Registered mobile: 9043886430 cc: Dev_Ops72@EXAMPLE.ORG KYC failed for aadhaar no. 653776332693", "pii": [{"type": "MOBILE", "value": "9043886430"}, {"type": "EMAIL", "value": "Dev_Ops72@EXAMPLE.ORG"}, {"type": "AADHAAR", "value": "653776332693"}]}
+{"text": "Ticket 176709213331 was reopened", "pii": []}
+{"text": "update pan to YFYFS4281E please", "pii": [{"type": "PAN", "value": "YFYFS4281E"}]}
+{"text": "update pan to MLAHO8412Y please KYC failed for aadhaar no. 3281-0234-4380 Login attempts came from 165.172.155.211", "pii": [{"type": "PAN", "value": "MLAHO8412Y"}, {"type": "AADHAAR", "value": "3281-0234-4380"}, {"type": "IPV4", "value": "165.172.155.211"}]}
+{"text": "Order 9421802619681700 is delayed", "pii": []}
+{"text": "Server 223.249.187.147 returned 502", "pii": [{"type": "IPV4", "value": "223.249.187.147"}]}
+{"text": "Installed version 9.17.55.706", "pii": []}
+{"text": "Whitelist 221.171.163.67 for us", "pii": [{"type": "IPV4", "value": "221.171.163.67"}]}
+{"text": "Login attempts came from 218.46.57.222", "pii": [{"type": "IPV4", "value": "218.46.57.222"}]}
+{"text": "OTP did not reach 61482 66071. Aadhaar 7280 2632 5141 is linked to the account Whitelist 132.83.127.204 for us Ticket 167985505626 was reopened.", "pii": [{"type": "MOBILE", "value": "61482 66071"}, {"type": "AADHAAR", "value": "7280 2632 5141"}, {"type": "IPV4", "value": "132.83.127.204"}]}
+{"text": "Order ref 3471603438945911-235 and SKU 17620291", "pii": []}
+{"text": "My login email is Dev_Ops93@mail.example.in and I am locked out", "pii": [{"type": "EMAIL", "value": "Dev_Ops93@mail.example.in"}]}
+{"text": "update pan to okvpi4746d please Card 3720 136893 60926 was charged twice", "pii": [{"type": "PAN", "value": "okvpi4746d"}, {"type": "CARD", "value": "3720 136893 60926"}]}
+{"text": "Call me on +91-8374614806 after 6pm", "pii": [{"type": "MOBILE", "value": "+91-8374614806"}]}
+{"text": "cc: neha+billing54@corp.example.co.in", "pii": [{"type": "EMAIL", "value": "neha+billing54@corp.example.co.in"}]}
+{"text": "Server 227.70.118.184 returned 502", "pii": [{"type": "IPV4", "value": "227.70.118.184"}]}
+{"text": "Order ref 4060267311240322-400 and SKU 13098510. Refund to the card ending in my number 5106-3381-2712-7096 Please reply to ravi.kumar69@mail.example.in. OTP did not reach +919594941410.", "pii": [{"type": "CARD", "value": "5106-3381-2712-7096"}, {"type": "EMAIL", "value": "ravi.kumar69@mail.example.in"}, {"type": "MOBILE", "value": "+919594941410"}]}
+{"text": "Order ref 7732920797347070-425 and SKU 31188828", "pii": []}
+{"text": "Paid Rs 1,716 on 2023-08-25", "pii": []}
+{"text": "Aadhaar 365336783857 is linked to the account", "pii": [{"type": "AADHAAR", "value": "365336783857"}]}
+{"text": "Aadhaar 863110060453 is linked to the account", "pii": [{"type": "AADHAAR", "value": "863110060453"}]}
+{"text": "Paid Rs 68,356 on 2026-05-21", "pii": []}
+{"text": "Please reply to Dev_Ops62@mail.example.in. PAN for the invoice is ftdpe6750o Registered mobile: +91 7935577493", "pii": [{"type": "EMAIL", "value": "Dev_Ops62@mail.example.in"}, {"type": "PAN", "value": "ftdpe6750o"}, {"type": "MOBILE", "value": "+91 7935577493"}]}
+{"text": "Paid Rs 57,168 on 2024-05-23", "pii": []}
+{"text": "Login attempts came from 52.98.38.182 Registered mobile: 06099621868 Tax ID PCKPM7817S was rejected", "pii": [{"type": "IPV4", "value": "52.98.38.182"}, {"type": "MOBILE", "value": "06099621868"}, {"type": "PAN", "value": "PCKPM7817S"}]}
+{"text": "Contact support at the help page, ticket #68667. update pan to XHNPF5191I please Whitelist 38.64.156.213 for us", "pii": [{"type": "PAN", "value": "XHNPF5191I"}, {"type": "IPV4", "value": "38.64.156.213"}]}
+{"text": "OTP did not reach 09991406608. Login attempts came from 133.106.219.143 KYC failed for aadhaar no. 4747 8562 4063", "pii": [{"type": "MOBILE", "value": "09991406608"}, {"type": "IPV4", "value": "133.106.219.143"}, {"type": "AADHAAR", "value": "4747 8562 4063"}]}
+{"text": "KYC failed for aadhaar no. 711049240807 Whitelist 91.17.32.90 for us", "pii": [{"type": "AADHAAR", "value": "711049240807"}, {"type": "IPV4", "value": "91.17.32.90"}]}
+{"text": "Order ref 1741328635863464-367 and SKU 33980644", "pii": []}
+{"text": "Server 113.135.172.168 returned 502 Aadhaar 6929-4447-6499 is linked to the account Order number 8581075994414274 shows the wrong address. Refund to the card ending in my number 4656-8346-6547-2677", "pii": [{"type": "IPV4", "value": "113.135.172.168"}, {"type": "AADHAAR", "value": "6929-4447-6499"}, {"type": "CARD", "value": "4656-8346-6547-2677"}]}
+{"text": "Please reply to a.b.c40@corp.example.co.in.", "pii": [{"type": "EMAIL", "value": "a.b.c40@corp.example.co.in"}]}
+{"text": "Order number 9782117578971916 shows the wrong address", "pii": []}
+{"text": "Card 349004999203948 was charged twice", "pii": [{"type": "CARD", "value": "349004999203948"}]}
+{"text": "OTP did not reach 8150188360.", "pii": [{"type": "MOBILE", "value": "8150188360"}]}
+{"text": "Invoice 6710761410 is unpaid", "pii": []}
+{"text": "Aadhaar 6368 9709 7266 is linked to the account Order 7644028453815010 is delayed.", "pii": [{"type": "AADHAAR", "value": "6368 9709 7266"}]}
+{"text": "Call me on 67513 66999 after 6pm Server 129.166.177.135 returned 502 Please reply to neha+billing10@example.com.", "pii": [{"type": "MOBILE", "value": "67513 66999"}, {"type": "IPV4", "value": "129.166.177.135"}, {"type": "EMAIL", "value": "neha+billing10@example.com"}]}
+{"text": "Aadhaar 2344-9948-7092 is linked to the account", "pii": [{"type": "AADHAAR", "value": "2344-9948-7092"}]}
+{"text": "Installed version 2.1.20.43", "pii": []}
+{"text": "Card 4735 0940 0307 3654 was charged twice", "pii": [{"type": "CARD", "value": "4735 0940 0307 3654"}]}
+{"text": "KYC failed for aadhaar no. 6710-3827-8422 Registered mobile: +91-6014682578", "pii": [{"type": "AADHAAR", "value": "6710-3827-8422"}, {"type": "MOBILE", "value": "+91-6014682578"}]}
+{"text": "Card 5977 1287 7950 2274 was charged twice", "pii": [{"type": "CARD", "value": "5977 1287 7950 2274"}]}
+{"text": "Registered mobile: +91 87127 94905", "pii": [{"type": "MOBILE", "value": "+91 87127 94905"}]}
+{"text": "Order ref 1329623314656884-347 and SKU 53186950", "pii": []}
+{"text": "Installed version 0.13.46.646", "pii": []}
+{"text": "update pan to URBTQ9765R please", "pii": [{"type": "PAN", "value": "URBTQ9765R"}]}
+{"text": "Order 5028218741286730 is delayed", "pii": []}
+{"text": "OTP did not reach 70945 13220.", "pii": [{"type": "MOBILE", "value": "70945 13220"}]}
+{"text": "Tracking number 928761482950", "pii": []}
+{"text": "The PDF says SECTION 80C applies; reference CLAUSE12A.", "pii": []}
+{"text": "Installed version 9.18.58.723", "pii": []}
+{"text": "Refund to the card ending in my number 5751 3789 7619 5693 cc: a.b.c56@mail.example.in", "pii": [{"type": "CARD", "value": "5751 3789 7619 5693"}, {"type": "EMAIL", "value": "a.b.c56@mail.example.in"}]}
+{"text": "Order ref 5470036265850396-862 and SKU 98353928. Login attempts came from 125.63.118.111", "pii": [{"type": "IPV4", "value": "125.63.118.111"}]}
+{"text": "The PDF says SECTION 80C applies; reference CLAUSE12A.. My login email is Dev_Ops89@mail.example.in and I am locked out", "pii": [{"type": "EMAIL", "value": "Dev_Ops89@mail.example.in"}]}
+{"text": "Order number 5428463491581594 shows the wrong address", "pii": []}
+{"text": "cc: Dev_Ops93@example.com OTP did not reach 9904651756. KYC failed for aadhaar no. 9895-3198-7844", "pii": [{"type": "EMAIL", "value": "Dev_Ops93@example.com"}, {"type": "MOBILE", "value": "9904651756"}, {"type": "AADHAAR", "value": "9895-3198-7844"}]}
+{"text": "Ticket 502037960185 was reopened", "pii": []}
+{"text": "OTP did not reach +91-7339673601. My login email is ravi.kumar4@mail.example.in and I am locked out", "pii": [{"type": "MOBILE", "value": "+91-7339673601"}, {"type": "EMAIL", "value": "ravi.kumar4@mail.example.in"}]}
+{"text": "update pan to IXXPV4243H please", "pii": [{"type": "PAN", "value": "IXXPV4243H"}]}
+{"text": "Order 2936495395855020 is delayed", "pii": []}
+{"text": "Card 5808 9405 6249 5697 was charged twice Tracking number 537066118281.", "pii": [{"type": "CARD", "value": "5808 9405 6249 5697"}]}
+{"text": "Order number 8947641964148461 shows the wrong address", "pii": []}
+{"text": "OTP did not reach 06701461256.", "pii": [{"type": "MOBILE", "value": "06701461256"}]}
+{"text": "Order 4380230938416790 is delayed", "pii": []}
+{"text": "Installed version 5.9.51.418", "pii": []}
+{"text": "Registered mobile: +91-6145043013", "pii": [{"type": "MOBILE", "value": "+91-6145043013"}]}
+{"text": "Invoice 7685375919 is unpaid. Aadhaar 7270-1797-7462 is linked to the account", "pii": [{"type": "AADHAAR", "value": "7270-1797-7462"}]}
+{"text": "OTP did not reach +91 94561 32919. Invoice 8541928429 is unpaid.", "pii": [{"type": "MOBILE", "value": "+91 94561 32919"}]}
+{"text": "Card 5546 7905 4007 9510 was charged twice", "pii": [{"type": "CARD", "value": "5546 7905 4007 9510"}]}
+{"text": "The PDF says SECTION 80C applies; reference CLAUSE12A.", "pii": []}
+{"text": "Ticket 433807589541 was reopened", "pii": []}
+{"text": "Aadhaar 9600 9500 2152 is linked to the account", "pii": [{"type": "AADHAAR", "value": "9600 9500 2152"}]}
+{"text": "Installed version 2.8.56.985", "pii": []}
+{"text": "Call me on 88260 24249 after 6pm Aadhaar 4998 6530 9339 is linked to the account", "pii": [{"type": "MOBILE", "value": "88260 24249"}, {"type": "AADHAAR", "value": "4998 6530 9339"}]}
+{"text": "Ticket 848380898447 was reopened", "pii": []}
+{"text": "Installed version 9.0.46.300", "pii": []}
