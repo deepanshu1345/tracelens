@@ -110,3 +110,16 @@ async def test_without_a_key_no_authorization_header_is_sent():
     await provider.aclose()
 
     assert "authorization" not in route.calls.last.request.headers
+
+
+def test_keeps_enough_connections_alive_to_avoid_reconnecting(monkeypatch):
+    seen = {}
+    real_client = httpx.AsyncClient
+
+    def capture(**kwargs):
+        seen.update(kwargs)
+        return real_client(**kwargs)
+
+    monkeypatch.setattr(httpx, "AsyncClient", capture)
+    OpenAIProvider("key")
+    assert seen["limits"].max_keepalive_connections >= 50
