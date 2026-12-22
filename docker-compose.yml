@@ -1,32 +1,23 @@
 services:
-  db:
-    image: postgres:16
+  gateway:
+    build: .
+    # No authentication, so the port is published on this machine only.
+    ports:
+      - "127.0.0.1:${TRACELENS_PORT:-8000}:8000"
+    env_file:
+      - path: .env
+        required: false
     environment:
-      POSTGRES_USER: tracelens
-      POSTGRES_PASSWORD: tracelens
-      POSTGRES_DB: tracelens
-    ports:
-      - "55433:5432"
+      TRACELENS_DB_PATH: /data/tracelens.sqlite3
+      TRACELENS_PRICES_FILE: /app/config/prices.yaml
+    command: uvicorn tracelens.api.run:app --host 0.0.0.0 --port 8000 --workers ${TRACELENS_WORKERS:-1}
+    volumes:
+      - tracelens-data:/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U tracelens"]
-      interval: 2s
-      timeout: 2s
-      retries: 20
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
-  redis:
-    image: redis:7
-    ports:
-      - "63790:6379"
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 2s
-      timeout: 2s
-      retries: 20
-
-  jaeger:
-    image: jaegertracing/all-in-one:1.60
-    ports:
-      - "16686:16686"
-      - "4318:4318"
-    environment:
-      COLLECTOR_OTLP_ENABLED: "true"
+volumes:
+  tracelens-data:
